@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <title>Menu Bibliothèque</title>
+</head>
+<body class="container mt-5">
+<header class="border-bottom mb-4">
+    <p class="text-muted">JavaEE 2025 - Bonjour Mme ghada</p>
+    <h2>Menu : Gestion de la librairie</h2>
+</header>
+<div class="d-grid gap-3 col-6">
+    <a th:href="@{/auteurs}" class="btn btn-primary">📚 Gérer les Auteurs</a>
+    <a th:href="@{/livres}" class="btn btn-primary">📖 Gérer les Livres</a>
+    <a th:href="@{/affecter}" class="btn btn-primary">🔗 Affecter Auteurs aux Livres</a>
+    <button class="btn btn-secondary mt-4">👤 Retour au CV</button>
+</div>
+</body>
+</html>

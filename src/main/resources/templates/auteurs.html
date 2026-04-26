@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <title>Gestion des Auteurs</title>
+</head>
+<body class="container mt-5">
+<h2 class="mb-4">Gestion des Auteurs</h2>
+
+<div class="card p-4 bg-light shadow-sm mb-5">
+    <form th:action="@{/auteurs/add}" th:object="${auteur}" method="post">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Nom et prénom :</label>
+            <div class="input-group w-50">
+                <input type="text" th:field="*{nom}" class="form-control" placeholder="Entrer le nom" required>
+                <button type="submit" class="btn btn-primary px-4">Ajouter</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<h4>Liste des Auteurs</h4>
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th style="width: 10%;">ID</th>
+            <th>Nom et Prénom</th>
+            <th style="width: 20%;">NbrePoints</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="a : ${auteurs}">
+            <td th:text="${a.id}"></td>
+            <td th:text="${a.nom}"></td>
+            <td>
+                <span class="badge bg-success" th:text="${a.nbrePoints}"></span>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(auteurs)}">
+            <td colspan="3" class="text-center text-muted">Aucun auteur enregistré.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<a th:href="@{/}" class="btn btn-link p-0 mt-3 text-decoration-none">← Retour au Menu</a>
+</body>
+</html>
